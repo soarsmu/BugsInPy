@@ -8,6 +8,22 @@ The objective of this work is to support reproducible research on real-world Pyt
 2. Add BugsInPy executables path:
     - `export PATH=$PATH:<bugsinpy_path>/framework/bin`
 
+## Check the Python version for a bug
+
+Before compiling, check the `python_version` field in
+`projects/<project>/bugs/<bug-id>/bug.info`. For example, from the BugsInPy root:
+
+```sh
+grep '^python_version=' projects/black/bugs/3/bug.info
+# python_version="3.8.3"
+```
+
+After checkout, the same field is in `bugsinpy_bug.info` in the checked-out
+project directory. Run `python3 --version` in the shell or container where
+you will compile. The compile script creates its virtual environment with
+`python3 -m venv env`, so make sure `python3` points to the intended interpreter
+before running `bugsinpy-compile`.
+
 # Use Docker
 Clone the repository, build the Docker image, and start a container:
 
